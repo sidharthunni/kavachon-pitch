@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>kavachon. — iQOO Builders Cup 2026 Motion Pitch Deck</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #FFFFFF;
+    --ink: #0B0D10;
+    --muted: #6B7280;
+    --line: #E5E7EB;
+    --card: #FFFFFF;
+    --soft: #F8F9FA;
+    --glow: #18FF3B;
+    --glow-deep: #00D924;
+    --danger: #DC2626;
+    --font-sans: 'Plus Jakarta Sans', 'Ubuntu', 'Liberation Sans', -apple-system, sans-serif;
+    --font-serif: 'Newsreader', Georgia, 'Liberation Serif', serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%;
+    background: #F3F4F6;
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+  }
+
+  /* Stage wrapper keeps crisp 16:9 presentation on any screen */
+  .stage {
+    width: 100vw; height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    padding: 18px;
+  }
+  .deck-frame {
+    width: min(1280px, 100vw - 36px, calc((100vh - 36px) * 16 / 9));
+    aspect-ratio: 16 / 9;
+    background: var(--bg);
+    border-radius: 18px;
+    box-shadow: 0 24px 70px rgba(15, 23, 42, 0.12), 0 0 0 1px rgba(15, 23, 42, 0.06);
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Slide base */
+  .slide {
+    position: absolute;
+    inset: 0;
+    width: 100%; height: 100%;
+    background: var(--bg);
+    padding: 48px 72px 44px 72px;
+    display: flex;
+    flex-direction: column;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(14px) scale(0.99);
+    transition: opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+    overflow: hidden;
+  }
+  .slide.active {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0) scale(1);
+    z-index: 2;
+  }
+
+  /* Stagger motion inside active slide */
+  .anim {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .slide.active .anim { opacity: 1; transform: translateY(0); }
+  .slide.active .d1 { transition-delay: 0.08s; }
+  .slide.active .d2 { transition-delay: 0.18s; }
+  .slide.active .d3 { transition-delay: 0.28s; }
+  .slide.active .d4 { transition-delay: 0.38s; }
+
+  /* Signature Pitch.com Neon-Emerald Ambient Aura */
+  .aura {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(24,255,59,0.78) 0%, rgba(24,255,59,0.34) 38%, rgba(24,255,59,0) 72%);
+    filter: blur(26px);
+    pointer-events: none;
+    z-index: 0;
+    animation: breathe 6s ease-in-out infinite;
+  }
+  @keyframes breathe {
+    0%, 100% { transform: scale(1); opacity: 0.9; }
+    50% { transform: scale(1.07); opacity: 1; }
+  }
+
+  /* Top 4-Chapter Progress Nav (Exact Pitch.com Signature) */
+  .chapter-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 34px;
+    position: relative;
+    z-index: 4;
+    padding: 0 8px;
+  }
+  .chap {
+    position: relative;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: #9CA3AF;
+    cursor: pointer;
+    padding: 6px 12px;
+    transition: color 0.3s ease;
+    user-select: none;
+  }
+  .chap:hover { color: var(--ink); }
+  .chap.on {
+    color: var(--ink);
+    font-weight: 700;
+  }
+  .chap.on::before {
+    content: "";
+    position: absolute;
+    left: 50%; top: 50%;
+    width: 96px; height: 96px;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(circle, rgba(24,255,59,0.72) 0%, rgba(24,255,59,0.25) 45%, rgba(24,255,59,0) 72%);
+    filter: blur(10px);
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  /* Logo & Corner Meta */
+  .logo {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.9px;
+    color: var(--ink);
+    position: relative;
+    z-index: 4;
+  }
+  .corner-meta {
+    margin-top: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    color: var(--muted);
+    position: relative;
+    z-index: 4;
+  }
+
+  /* Typography */
+  .big-statement {
+    font-size: 50px;
+    font-weight: 500;
+    letter-spacing: -1.6px;
+    line-height: 1.15;
+    color: var(--ink);
+    max-width: 980px;
+    position: relative;
+    z-index: 3;
+  }
+  .h2 {
+    font-size: 46px;
+    font-weight: 500;
+    letter-spacing: -1.4px;
+    line-height: 1.12;
+    color: var(--ink);
+  }
+  .body-copy {
+    font-size: 18px;
+    line-height: 1.55;
+    color: #4B5563;
+    max-width: 470px;
+  }
+  .body-copy strong { color: var(--ink); font-weight: 600; }
+
+  /* Floating Pitch.com Hairline Cards */
+  .stat-card {
+    background: #FFFFFF;
+    border: 1px solid #E5E7EB;
+    border-radius: 12px;
+    padding: 24px 32px;
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.03);
+  }
+  .stat-num {
+    font-size: 40px;
+    font-weight: 600;
+    letter-spacing: -1.4px;
+    color: var(--ink);
+    min-width: 220px;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .stat-num.green { color: var(--glow-deep); }
+  .stat-lbl {
+    font-size: 15.5px;
+    color: #4B5563;
+    line-height: 1.4;
+  }
+  .stat-lbl strong { color: var(--ink); display: block; font-size: 16.5px; margin-bottom: 2px; }
+
+  /* Phone Frame Mockup (Hero + Interactive Product Demos) */
+  .phone {
+    width: 270px;
+    height: 492px;
+    background: #FFFFFF;
+    border: 5.5px solid #0B0D10;
+    border-radius: 38px;
+    box-shadow: 0 28px 65px rgba(15, 23, 42, 0.16);
+    padding: 20px 22px 22px 22px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    z-index: 3;
+  }
+  .phone-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+  }
+  .phone-notch {
+    width: 68px; height: 14px;
+    background: #0B0D10;
+    border-radius: 10px;
+    position: absolute;
+    top: 8px; left: 50%;
+    transform: translateX(-50%);
+  }
+  .phone-serif {
+    font-family: var(--font-serif);
+    font-size: 32px;
+    line-height: 1.18;
+    color: var(--ink);
+    letter-spacing: -0.4px;
+    margin-top: auto;
+    margin-bottom: auto;
+  }
+  .phone-btn {
+    border: 1.2px solid #9CA3AF;
+    border-radius: 999px;
+    padding: 11px 18px;
+    font-size: 14.5px;
+    font-weight: 500;
+    color: var(--ink);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #FFFFFF;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .phone-btn:hover { background: #0B0D10; color: #FFFFFF; border-color: #0B0D10; }
+
+  /* Interactive Demo Toggle Pill */
+  .sim-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 22px;
+    padding: 11px 20px;
+    border-radius: 999px;
+    border: 1.5px solid var(--ink);
+    background: var(--ink);
+    color: #FFFFFF;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .sim-btn:hover { background: var(--glow-deep); border-color: var(--glow-deep); color: #0B0D10; }
+
+  /* Pitch.com Circular Floating Left / Right Controls */
+  .nav-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid #E5E7EB;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    z-index: 20;
+    color: var(--ink);
+    font-size: 18px;
+    transition: all 0.2s ease;
+    user-select: none;
+  }
+  .nav-arrow:hover { transform: translateY(-50%) scale(1.07); background: #FFFFFF; border-color: #111827; }
+  .nav-arrow.prev { left: 16px; }
+  .nav-arrow.next { right: 16px; }
+  .nav-arrow.hidden { opacity: 0.22; pointer-events: none; }
+
+  /* Quiet Floating Toolbar (bottom center) */
+  .hud-bar {
+    position: absolute;
+    bottom: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255,255,255,0.88);
+    backdrop-filter: blur(8px);
+    border: 1px solid #E5E7EB;
+    border-radius: 999px;
+    padding: 5px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #4B5563;
+    z-index: 20;
+  }
+  .hud-bar button {
+    background: none; border: none; color: var(--ink);
+    font-family: var(--font-sans); font-size: 12px; font-weight: 700;
+    cursor: pointer; padding: 2px 6px; border-radius: 999px;
+  }
+  .hud-bar button:hover { background: #F3F4F6; }
+
+  /* Pricing Table (Exact Pitch.com Black Header) */
+  .price-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 28px;
+    border: 1px solid #E5E7EB;
+  }
+  .price-tbl th {
+    background: #0B0D10;
+    color: #FFFFFF;
+    padding: 18px 20px;
+    font-size: 16px;
+    font-weight: 700;
+    text-align: center;
+    border-right: 1px solid #2D323A;
+  }
+  .price-tbl th:last-child { border-right: none; }
+  .price-tbl td {
+    padding: 24px 22px;
+    text-align: center;
+    font-size: 15px;
+    line-height: 1.75;
+    color: #374151;
+    border-right: 1px solid #E5E7EB;
+    border-bottom: 1px solid #E5E7EB;
+    vertical-align: middle;
+  }
+  .price-tbl td:last-child { border-right: none; }
+  .price-tbl tr.price-row td {
+    background: #F8F9FA;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--ink);
+    padding: 18px 20px;
+    border-bottom: none;
+  }
+
+  /* Two-column utilities */
+  .cols-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 56px;
+    align-items: center;
+    flex: 1;
+    position: relative;
+    z-index: 3;
+  }
+  .cols-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    position: relative;
+    z-index: 3;
+  }
+
+  /* Soft Floating Card */
+  .float-card {
+    background: #FFFFFF;
+    border: 1px solid #EAECEF;
+    border-radius: 16px;
+    padding: 28px 30px;
+    box-shadow: 0 12px 36px rgba(15, 23, 42, 0.05);
+  }
+
+  /* ================= PRINT / STATIC PDF MODE ================= */
+  @page {
+    size: 338.67mm 190.5mm;
+    margin: 0;
+  }
+  @media print {
+    html, body {
+      width: 338.67mm;
+      height: auto;
+      background: #FFFFFF;
+      overflow: visible;
+    }
+    .stage {
+      display: block;
+      width: 338.67mm;
+      height: auto;
+      padding: 0;
+    }
+    .deck-frame {
+      width: 338.67mm;
+      aspect-ratio: auto;
+      border-radius: 0;
+      box-shadow: none;
+      overflow: visible;
+    }
+    .nav-arrow, .hud-bar, .sim-btn { display: none !important; }
+    .slide {
+      position: relative !important;
+      inset: auto !important;
+      width: 338.67mm !important;
+      height: 190.5mm !important;
+      opacity: 1 !important;
+      pointer-events: auto !important;
+      transform: none !important;
+      page-break-after: always;
+      break-after: page;
+    }
+    .slide:last-of-type { page-break-after: auto; break-after: auto; }
+    .anim { opacity: 1 !important; transform: none !important; }
+    .aura { animation: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="stage">
+  <div class="deck-frame" id="deck">
+
+    <!-- Circular Pitch.com Navigation Buttons -->
+    <button class="nav-arrow prev" id="btnPrev" aria-label="Previous slide">&#8249;</button>
+    <button class="nav-arrow next" id="btnNext" aria-label="Next slide">&#8250;</button>
+
+    <!-- Quiet Bottom HUD -->
+    <div class="hud-bar">
+      <span id="slideCounter">01 / 15</span>
+      <span style="color:#D1D5DB;">|</span>
+      <button onclick="goTo(0)">Cover</button>
+      <button onclick="window.print()">Save PDF</button>
+      <button onclick="toggleFS()">Fullscreen</button>
+    </div>
+
+    <!-- ==================== SLIDE 01: HERO COVER ==================== -->
+    <section class="slide active" data-chap="0">
+      <div class="aura" style="width:360px; height:360px; right:260px; top:165px;"></div>
+      <div class="aura" style="width:220px; height:220px; left:-90px; top:170px; opacity:0.65;"></div>
+      <div class="aura" style="width:140px; height:140px; right:120px; top:-65px; opacity:0.55;"></div>
+
+      <div class="logo anim d1">kavachon.</div>
+
+      <div style="flex:1; display:flex; align-items:center; justify-content:center; gap:26px; position:relative; z-index:3;">
+        <div class="anim d1" style="font-size:84px; font-weight:500; letter-spacing:-3px; line-height:1;">kavach</div>
+        <div class="anim d2" style="width:92px; height:3.5px; background:#0B0D10;"></div>
+
+        <div class="phone anim d2">
+          <div class="phone-notch"></div>
+          <div class="phone-top" style="margin-top:12px;">
+            <span style="font-weight:800; font-size:15px; letter-spacing:-0.5px;">kavachon.</span>
+            <span style="width:26px; height:26px; border:1px solid #D1D5DB; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; font-size:11px;">&#9776;</span>
+          </div>
+          <div class="phone-serif">Scam-proof<br>phone.<br>Zero cloud.<br>Built for<br>iQOO 16.</div>
+          <button class="phone-btn" onclick="nextSlide()"><span>Explore</span><span>&rarr;</span></button>
+        </div>
+
+        <div class="anim d2" style="width:92px; height:3.5px; background:#0B0D10;"></div>
+        <div class="anim d3" style="font-size:84px; font-weight:500; letter-spacing:-3px; line-height:1;">on</div>
+      </div>
+
+      <div class="corner-meta anim d4">
+        <span>Team KavachOn Labs &middot; FinTech &amp; Commerce</span>
+        <span>iQOO Builders Cup &middot; India Edition 2026</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 02: AGENDA (4 GLOWING ORBS) ==================== -->
+    <section class="slide" data-chap="0">
+      <div class="h2 anim d1" style="margin-top:8px;">Agenda</div>
+      <div style="flex:1; display:grid; grid-template-columns:repeat(4,1fr); align-items:center; text-align:center; position:relative; z-index:3;">
+        <div class="anim d1" style="position:relative; cursor:pointer;" onclick="goTo(2)">
+          <div class="aura" style="width:170px; height:170px; left:50%; top:50%; transform:translate(-50%,-50%); animation:none;"></div>
+          <div style="font-size:24px; font-weight:500; position:relative; z-index:2;">01–problem</div>
+        </div>
+        <div class="anim d2" style="position:relative; cursor:pointer;" onclick="goTo(5)">
+          <div class="aura" style="width:170px; height:170px; left:50%; top:50%; transform:translate(-50%,-50%); animation:none;"></div>
+          <div style="font-size:24px; font-weight:500; position:relative; z-index:2;">02–solution</div>
+        </div>
+        <div class="anim d3" style="position:relative; cursor:pointer;" onclick="goTo(9)">
+          <div class="aura" style="width:170px; height:170px; left:50%; top:50%; transform:translate(-50%,-50%); animation:none;"></div>
+          <div style="font-size:24px; font-weight:500; position:relative; z-index:2;">03–on-device</div>
+        </div>
+        <div class="anim d4" style="position:relative; cursor:pointer;" onclick="goTo(11)">
+          <div class="aura" style="width:170px; height:170px; left:50%; top:50%; transform:translate(-50%,-50%); animation:none;"></div>
+          <div style="font-size:24px; font-weight:500; position:relative; z-index:2;">04–business</div>
+        </div>
+      </div>
+      <div class="corner-meta">
+        <span>kavachon.</span>
+        <span>02 / 15</span>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 03: 01–PROBLEM ONE-SENTENCE HOOK ==================== -->
+    <section class="slide" data-chap="1">
+      <div class="chapter-nav">
+        <span class="chap on" onclick="goTo(2)">01–problem</span>
+        <span class="chap" onclick="goTo(5)">02–solution</span>
+        <span class="chap" onclick="goTo(9)">03–on-device</span>
+        <span class="chap" onclick="goTo(11)">04–business</span>
+      </div>
+      <div style="flex:1; display:flex; flex-direction:column; justify-content:center; padding-bottom:46px;">
+        <div class="big-statement anim d1">
+          Every day in India, scammers empty a family's bank account in 15 minutes — while cloud apps watch helplessly.
+        </div>
+        <div class="body-copy anim d2" style="margin-top:34px; max-width:700px;">
+          "Digital Arrest" voice-clone calls and pasted-over shop QR stickers exploit live psychology — and uploading live phone calls or UPI screens to cloud servers destroys privacy.
+        </div>
+      </div>
+      <div class="corner-meta"><span>kavachon.</span><span>03 / 15</span></div>
+    </section>
+
+    <!-- ==================== SLIDE 04: WHY SHOULD YOU CARE & WHY NOW? ==================== -->
+    <section class="slide" data-chap="1">
+      <div class="chapter-nav">
+        <span class="chap on" onclick="goTo(2)">01–problem</span>
+        <span class="chap" onclick="goTo(5)">02–solution</span>
+        <span class="chap" onclick="goTo(9)">03–on-device</span>
+        <span class="chap" onclick="goTo(11)">04–business</span>
+      </div>
+      <div class="cols-2">
+        <div style="display:flex; flex-direction:column; height:100%; justify-content:space-between; padding:10px 0 18px 0;">
+          <div class="h2 anim d1">Why solve this<br>right now?</div>
+          <div class="anim d2" style="display:flex; flex-direction:column; gap:18px;">
+            <div class="body-copy"><strong>2026 NPU Shift:</strong> Flagship chips like the <strong>iQOO 16</strong> now run quantized local vision &amp; voice AI at &lt;40 ms — impossible 5 years ago.</div>
+            <div class="body-copy"><strong>Threat Explosion:</strong> <strong>15B+ monthly UPI payments</strong> and cheap AI voice cloning caused Indian scam calls to surge 10x.</div>
+            <div class="body-copy"><strong>DPDP Act 2023:</strong> Uploading call audio or banking screens to cloud servers is legally toxic — <strong>on-device AI is the only legal path</strong>.</div>
+          </div>
+        </div>
+        <div class="anim d3" style="display:flex; justify-content:center; align-items:center;">
+          <img src="assets/img_problem.jpg" alt="Indian family scam risk" style="width:420px; height:420px; object-fit:cover; border-radius:16px; border:1px solid #E5E7EB;" />
+        </div>
+      </div>
+      <div class="corner-meta"><span>kavachon.</span><span>04 / 15</span></div>
+    </section>
+
+    <!-- ==================== SLIDE 05: THE PROBLEM IN NUMBERS ==================== -->
+    <section class="slide" data-chap="1">
+      <div class="chapter-nav">
+        <span class="chap on" onclick="goTo(2)">01–problem</span>
+        <span class="chap" onclick="goTo(5)">02–solution</span>
+        <span class="chap" onclick="goTo(9)">03–on-device</span>
+        <span class="chap" onclick="goTo(11)">04–business</span>
+      </div>
+      <div class="cols-2" style="gap:48px;">
+        <div style="display:flex; flex-direction:column; height:100%; justify-content:space-between; padding:8px 0 18px 0;">
+          <div class="h2 anim d1">The problem in<br>numbers</div>
+          <div class="body-copy anim d2">
+            Indian families and small merchants face massive, growing losses — yet zero non-Pixel Android phones protect live calls, shop QRs, and UPI screens privately on the device.
+          </div>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:18px;">
+          <div class="stat-card anim d1">
+            <div class="stat-num">₹22.8K Cr</div>
+            <div class="stat-lbl"><strong>Lost yearly to Indian cyber fraud</strong>Verified I4C / MHA annual impact</div>
+          </div>
+          <div class="stat-card anim d2">
+            <div class="stat-num">15B+</div>
+            <div class="stat-lbl"><strong>Monthly UPI transactions</strong>650M+ smartphone users transacting daily</div>
+          </div>
+          <div class="stat-card anim d3">
+            <div class="stat-num green">0 Bytes</div>
+            <div class="stat-lbl"><strong>Safe to upload to the cloud</strong>Calls, OTPs &amp; UPI screens must stay on-device</div>
+          </div>
+        </div>
+      </div>
+      <div class="corner-meta"><span>kavachon.</span><span>05 / 15</span></div>
+    </section>
+
+    <!-- ==================== SLIDE 06: 02–SOLUTION STATEMENT ==================== -->
+    <section class="slide" data-chap="2">
+      <div class="chapter-nav">
+        <span class="chap" onclick="goTo(2)">01–problem</span>
+        <span class="chap on" onclick="goTo(5)">02–solution</span>
+        <span class="chap" onclick="goTo(9)">03–on-device</span>
+        <span class="chap" onclick="goTo(11)">04–business</span>
+      </div>
+      <div style="flex:1; display:flex; flex-direction:column; justify-content:center; padding-bottom:46px;">
+        <div class="big-statement anim d1">
+          KavachOn turns the iQOO 16's own NPU into a 100% offline scam immune system.
+        </div>
+        <div class="body-copy anim d2" style="margin-top:34px; max-width:740px;">
+          Instead of slow cloud blacklists, KavachOn fuses <strong>Camera + Mic + Active Call + UPI Screen</strong> right inside the phone chip — stopping scams in milliseconds with zero data ever leaving the device.
+        </div>
+      </div>
+      <div class="corner-meta"><span>kavachon.</span><span>06 / 15</span></div>
+    </section>
+
+    <!-- ==================== SLIDE 07: BENEFIT #1 — CAMERA QR STICKER SHIELD (INTERACTIVE!) ==================== -->
+    <section class="slide" data-chap="2">
+      <div class="chapter-nav">
+        <span class="chap" onclick="goTo(2)">01–problem</span>
+        <span class="chap on" onclick="goTo(5)">02–solution</span>
+        <span class="chap" onclick="goTo(9)">03–on-device</span>
+        <span class="chap" onclick="goTo(11)">04–business</span>
+      </div>
+      <div class="cols-2">
+        <div class="anim d1" style="display:flex; justify-content:center; position:relative;">
+          <div class="aura" style="width:300px; height:300px; left:50%; top:50%; transform:translate(-50%,-50%); animation:none; opacity:0.65;"></div>
+          <div class="phone" style="height:455px; width:285px;">
+            <div class="phone-notch"></div>
+            <div style="margin-top:16px; display:flex; justify-content:space-between; font-size:12px; font-weight:700;">
+              <span>kavachon.</span><span id="qrBadge" style="color:#DC2626;">&#9679; TAMPER ALERT</span>
+            </div>
+            <div id="qrScreen" style="flex:1; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:14px;">
+              <div style="width:146px; height:146px; border:2px dashed #DC2626; border-radius:14px; display:flex; align-items:center; justify-content:center; position:relative; background:#FEF2F2;">
+                <svg width="96" height="96" viewBox="0 0 96 96">
+                  <rect x="4" y="4" width="32" height="32" rx="4" fill="#0B0D10"/><rect x="12" y="12" width="16" height="16" fill="#FFF"/>
+                  <rect x="60" y="4" width="32" height="32" rx="4" fill="#0B0D10"/><rect x="68" y="12" width="16" height="16" fill="#FFF"/>
+                  <rect x="4" y="60" width="32" height="32" rx="4" fill="#0B0D10"/><rect x="12" y="68" width="16" height="16" fill="#FFF"/>
+                  <rect x="52" y="52" width="14" height="14" fill="#0B0D10"/><rect x="74" y="74" width="16" height="16" fill="#0B0D10"/>
+                </svg>
+                <div style="position:absolute; top:-8px; right:-8px; background:#DC2626; color:#FFF; font-size:10px; font-weight:800; padding:3px 7px; border-radius:999px;">STICKER</div>
+              </div>
+              <div style="text-align:center;">
+                <div style="font-weight:700; font-size:15px; color:#0B0D10;">Pasted Sticker Detected (22 ms)</div>
+                <div style="font-size:12.5px; color:#DC2626; margin-top:4px;">Board: Cafe Coffee &rarr; QR: rahul982@okaxis</div>
+              </div>
+              <div style="width:100%; background:#0B0D10; color:#FFF; text-align:center; padding:10px; border-radius:999px; font-size:12.5px; font-weight:700;">PAYMENT BLOCKED ON-DEVICE</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; justify-content:space-between; height:100%; padding:16px 0 28px 0;">
+          <div class="h2 anim d2">Benefit #1<br>Camera QR Shield</div>
+          <div class="anim d3">
+            <div class="body-copy">
+              60fps on-device Vision checks every shop QR standee in <strong>under 30 ms</strong> — spotting physical pasted-over scam stickers and mismatched personal UPI IDs before you ever enter your PIN.
+            </div>
+            <button class="sim-btn" onclick="toggleQRDemo()">&#9889; Toggle Safe vs. Tampered QR</button>
+          </div>
+        </div>
+      </div>
+      <div class="corner-meta"><span>kavachon.</span><span>07 / 15</span></div>
+    </section>
+
+    <!-- ==================== SLIDE 08: BENEFIT #2 — ACTIVE-CALL FREEZE & FAMILY SOS (INTERACTIVE!) ==================== -->
+    <section class="slide" data-chap="2">
+      <div class="chapter-nav">
+        <span class="chap" onclick="goTo(2)">01–problem</span>
+        <span class="chap on" onclick="goTo(5)">02–solution</span>
+        <span class="chap" onclick="goTo(9)">03–on-device</span>
+        <span class="chap" onclick="goTo(11)">04–business</span>
+      </div>
+      <div class="cols-2">
+        <div style="display:flex; flex-direction:column; justify-content:space-between; height:100%; padding:16px 0 28px 0;">
+          <div class="h2 anim d1">Benefit #2<br>Call Freeze &amp; SOS</div>
+          <div class="anim d2">
+            <div class="body-copy">
+              Offline audio AI spots <strong>voice clones &amp; "Digital Arrest" scripts</strong> in 5 Indian languages. If a UPI or OTP screen opens during a pressured call, KavachOn fires a <strong>10-sec Haptic Pause</strong> and texts a trusted family member — with zero audio uploaded.
+            </div>
+            <button class="sim-btn" onclick="toggleCallDemo()">&#9889; Simulate Family Guardian SOS</button>
+          </div>
+        </div>
+
+        <div class="anim d3" style="display:flex; justify-content:center; position:relative;">
+          <div class="aura" style="width:300px; height:300px; left:50%; top:50%; transform:translate(-50%,-50%); animation:none; opacity:0.65;"></div>
+          <div class="phone" style="height:455px; width:285px; background:#0B0D10; color:#FFFFFF;">
+            <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:700; margin-top:6px;">
+              <span>kavachon.</span><span id="callBadge" style="color:#18FF3B;">&#9679; NPU GUARD</span>
+            </div>
+            <div id="callScreen" style="flex:1; display:flex; flex-direction:column; justify-content:center; gap:14px;">
+              <div style="background:rgba(220,38,38,0.18); border:1px solid #DC2626; border-radius:12px; padding:12px; text-align:center;">
+                <div style="font-size:11px; font-weight:800; color:#FCA5A5; letter-spacing:0.8px;">PAUSE 10 SECONDS</div>
+                <div style="font-size:18px; font-weight:700; margin-top:4px;">Scam Call + UPI Active</div>
+              </div>
+              <div style="font-size:13px; color:#D1D5DB; line-height:1.5;">
+                &bull; Unknown caller coercion detected<br>
+                &bull; Language: Hinglish / English<br>
+                &bull; Blocked: UPI PIN during live call
+              </div>
+              <div style="background:#DC2626; color:#FFF; text-align:center; padding:11px; border-radius:999px; font-size:13px; font-weight:700;">END CALL SAFELY</div>
+              <div style="background:#18FF3B; color:#0B0D10; text-align:center; padding:11px; border-radius:999px; font-size:13px; font-weight:800;">CALL FAMILY NOW</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="corner-meta"><span>kavachon.</span><span>08 / 15</span></div>
+    </section>
+
+    <!-- ==================== SLIDE 09: PRODUCT DIFFERENTIATORS (3 GLOWING ORBS) ==================== -->
+    <section class="slide" data-chap="2">
+      <div class="chapter-nav">
+        <span class="chap" onclick="goTo(2)">01–problem</span>
+        <span class="chap on" onclick="goTo(5)">02–solution</span>
+        <span class="chap" onclick="goTo(9)">03–on-device</span>
+        <span class="chap" onclick="goTo(11)">04–business</span>
+      </div>
+      <div class="h2 anim d1" style="margin-bottom:26px;">Product differentiators</div>
+
+      <div class="cols-3" style="text-align:center; margin-bottom:30px;">
+        <div class="anim d1">
+          <div style="position:relative; height:120px; display:flex; align-items:center; justify-content:center;">
+            <div class="aura" style="width:120px; height:120px; animation:none;"></div>
+          </div>
+          <div style="font-size:22px; font-weight:600; margin-bottom:8px;">100% Zero-Cloud</div>
+          <div style="font-size:15px; color:#4B5563; line-height:1.45;">Zero calls, OTPs or screens leave the phone. Beats Truecaller &amp; cloud antivirus on privacy.</div>
+        </div>
+        <div class="anim d2">
+          <div style="position:relative; height:120px; display:flex; align-items:center; justify-content:center;">
+            <div class="aura" style="width:120px; height:120px; animation:none;"></div>
+          </div>
+          <div style="font-size:22px; font-weight:600; margin-bottom:8px;">4-Sensor Fusion</div>
+          <div style="font-size:15px; color:#4B5563; line-height:1.45;">Correlates Camera QR + Mic Voice + Active Call + UPI Screen — Pixel only checks English calls.</div>
+        </div>
+        <div class="anim d3">
+          <div style="position:relative; height:120px; display:flex; align-items:center; justify-content:center;">
+            <div class="aura" style="width:120px; height:120px; animation:none;"></div>
+          </div>
+          <div style="font-size:22px; font-weight:600; margin-bottom:8px;">India-First &amp; OEM Ready</div>
+          <div style="font-size:15px; color:#4B5563; line-height:1.45;">5+ Indian languages, UPI QR physics &amp; zero-PII Family SOS built for Android flagships.</div>
+        </div>
+      </div>
+
+      <!-- Ultra-clean single-line comparison footer -->
+      <div class="float-card anim d4" style="padding:14px 24px; display:flex; justify-content:space-between; align-items:center; font-size:14px;">
+        <span style="color:#6B7280;"><strong>Truecaller:</strong> Cloud caller ID only</span>
+        <span style="color:#D1D5DB;">|</span>
+        <span style="color:#6B7280;"><strong>Google Scam Guard:</strong> Pixel-only, no UPI/QR</span>
+        <span style="color:#D1D5DB;">|</span>
+        <span style="color:#0B0D10; font-weight:700;"><span style="color:#00D924;">&#9679;</span> KavachOn: Full 4-Sensor Offline Shield</span>
+      </div>
+
+      <div class="corner-meta"><span>kavachon.</span><span>09 / 15</span></div>
+    </section>
+
+    <!-- ==================== SLIDE 10: 03–ON-DEVICE NPU CASCADE & HACKTRACKER ==================== -->
+    <section class="slide" data-chap="3">
+      <div class="chapter-nav">
+        <span class="chap" onclick="goTo(2)">01–problem</span>
+        <span class="chap" onclick="goTo(5)">02–solution</span>
+        <span class="chap on" onclick="goTo(9)">03–on-device</span>
+        <span class="chap" onclick="goTo(11)">04–business</span>
+      </div>
+      <div class="h2 anim d1" style="margin-bottom:8px;">Thermal-smart NPU cascade</div>
+      <div class="body-copy anim d1" style="max-width:760px; margin-bottom:24px;">Pick model &rarr; Quantise (Int4/Int8) &rarr; ADB install &rarr; Profile on <strong>iQOO 16</strong> for peak <strong>HackTracker</strong> scores.</div>
+
+      <!-- Clean Cascade Flow Card -->
+      <div class="float-card anim d2" style="padding:26px 28px; margin-bottom:24px;">
+        <svg width="100%" viewBox="0 0 1060 130" xmlns="http://www.w3.org/2000/svg">
+          <rect x="6" y="16" width="215" height="96" rx="12" fill="#F8F9FA" stroke="#E5E7EB" stroke-width="1.5"/>
+          <text x="113" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="#6B7280">STEP 1 · IDLE GATE</text>
+          <text x="113" y="74" text-anchor="middle" font-size="18" font-weight="700" fill="#0B0D10">&lt;1% CPU Sleep</text>
+          <text x="113" y="96" text-anchor="middle" font-size="12.5" fill="#4B5563">Wakes only on Call / QR</text>
+
+          <line x1="226" y1="64" x2="266" y2="64" stroke="#0B0D10" stroke-width="2.2"/>
+          <polygon points="266,58 278,64 266,70" fill="#0B0D10"/>
+
+          <rect x="282" y="16" width="225" height="96" rx="12" fill="#FFFFFF" stroke="#00D924" stroke-width="2"/>
+          <text x="394" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="#00B81E">STEP 2 · FAST ONNX</text>
+          <text x="394" y="74" text-anchor="middle" font-size="18" font-weight="700" fill="#0B0D10">8–25 ms Triage</text>
+          <text x="394" y="96" text-anchor="middle" font-size="12.5" fill="#4B5563">Int8 Vision + Voice Filter</text>
+
+          <line x1="512" y1="64" x2="552" y2="64" stroke="#00D924" stroke-width="2.2"/>
+          <polygon points="552,58 564,64 552,70" fill="#00D924"/>
+
+          <rect x="568" y="16" width="225" height="96" rx="12" fill="#0B0D10"/>
+          <text x="680" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="#18FF3B">STEP 3 · iQOO NPU</text>
+          <text x="680" y="74" text-anchor="middle" font-size="18" font-weight="700" fill="#FFFFFF">Int4 Local SLM</text>
+          <text x="680" y="96" text-anchor="middle" font-size="12.5" fill="#D1D5DB">Gemma 3 / Qwen · 5 Langs</text>
+
+          <line x1="798" y1="64" x2="838" y2="64" stroke="#0B0D10" stroke-width="2.2"/>
+          <polygon points="838,58 850,64 838,70" fill="#0B0D10"/>
+
+          <rect x="854" y="16" width="200" height="96" rx="12" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.8"/>
+          <text x="954" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="#DC2626">STEP 4 · SHIELD</text>
+          <text x="954" y="74" text-anchor="middle" font-size="18" font-weight="700" fill="#0B0D10">Haptic Pause</text>
+          <text x="954" y="96" text-anchor="middle" font-size="12.5" fill="#4B5563">+ Zero-PII Family SOS</text>
+        </svg>
+      </div>
+
+      <!-- 4 Giant HackTracker Target Numbers (Reference Slide 13 style) -->
+      <div class="float-card anim d3" style="display:grid; grid-template-columns:repeat(4,1fr); text-align:center; padding:22px 16px;">
+        <div style="border-right:1px solid #E5E7EB;"><div style="font-size:38px; font-weight:700; color:#00D924;">&lt;30 ms</div><div style="font-size:13.5px; color:#4B5563; margin-top:4px;">On-Device Triage</div></div>
+        <div style="border-right:1px solid #E5E7EB;"><div style="font-size:38px; font-weight:700; color:#0B0D10;">&lt;450 MB</div><div style="font-size:13.5px; color:#4B5563; margin-top:4px;">Peak Quantised RAM</div></div>
+        <div style="border-right:1px solid #E5E7EB;"><div style="font-size:38px; font-weight:700; color:#00D924;">60 fps</div><div style="font-size:13.5px; color:#4B5563; margin-top:4px;">Ice-Cool UI &amp; Camera</div></div>
+        <div><div style="font-size:38px; font-weight:700; color:#0B0D10;">&lt;2%</div><div style="font-size:13.5px; color:#4B5563; margin-top:4px;">Daily Battery Drain</div></div>
+      </div>
+
+      <div class="corner-meta"><span>kavachon.</span><span>10 / 15</span></div>
+    </section>
+
+    <!-- ==================== SLIDE 11: CUP EXECUTION PLAN (100% FRESH BUILD) ==================== -->
+    <section class="slide" data-chap="3">
+      <div class="chapter-nav">
+        <span class="chap" onclick="goTo(2)">01–problem</span>
+        <span class="chap" onclick="goTo(5)">02–solution</span>
+        <span class="chap on" onclick="goTo(9)">03–on-device</span>
+        <span class="chap" onclick="goTo(11)">04–business</span>
+      </div>
+      <div class="cols-2">
+        <div style="display:flex; flex-direction:column; height:100%; justify-content:space-between; padding:8px 0 18px 0;">
+          <div class="h2 anim d1">100% fresh build.<br>Built to win live.</div>
+          <div class="body-copy anim d2">
+            Strictly obeying iQOO's originality rule — zero recycled code. Built with standard root-free Android APIs (<code>CameraX</code>, <code>LiteRT</code>, <code>ONNX</code>) ready for live jury attacks in Bengaluru.
+          </div>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:18px;">
+          <div class="stat-card anim d1">
+            <div class="stat-num" style="font-size:36px; min-width:165px;">Dec 15</div>
+            <div class="stat-lbl"><strong>Round 1 · Architecture Lock</strong>4-sensor Cascade design &amp; Indian scam dataset</div>
+          </div>
+          <div class="stat-card anim d2">
+            <div class="stat-num green" style="font-size:36px; min-width:165px;">Dec 20</div>
+            <div class="stat-lbl"><strong>Round 2 · Working Android APK</strong>Live QR sticker CV, audio guard &amp; Pause Shield</div>
+          </div>
+          <div class="stat-card anim d3">
+            <div class="stat-num" style="font-size:36px; min-width:165px;">Dec 27</div>
+            <div class="stat-lbl"><strong>Finale · 30-Hr iQOO 16 Profiling</strong>NPU tuning, HackTracker benchmarks &amp; live demo</div>
+          </div>
+        </div>
+      </div>
+      <div class="corner-meta"><span>kavachon.</span><span>11 / 15</span></div>
+    </section>
+
+    <!-- ==================== SLIDE 12: MARKET SIZE (BOTTOM-UP MATH) ==================== -->
+    <section class="slide" data-chap="4">
+      <div class="chapter-nav">
+        <span class="chap" onclick="goTo(2)">01–problem</span>
+        <span class="chap" onclick="goTo(5)">02–solution</span>
+        <span class="chap" onclick="goTo(9)">03–on-device</span>
+        <span class="chap on" onclick="goTo(11)">04–business</span>
+      </div>
+      <div class="h2 anim d1" style="margin-bottom:22px;">Market in numbers</div>
+
+      <div class="cols-2" style="gap:34px; align-items:stretch; margin-bottom:14px;">
+        <!-- Left Card: Giant Green Numbers (Reference Slide 13) -->
+        <div class="float-card anim d2" style="display:flex; flex-direction:column; justify-content:space-between;">
+          <div style="font-family:var(--font-serif); font-size:30px; line-height:1.15;">Bottom-up<br>opportunity</div>
+          <div style="display:grid; grid-template-columns:repeat(3,1fr); text-align:center; gap:10px; margin:20px 0;">
+            <div style="border-right:1px solid #E5E7EB;">
+              <div style="font-size:34px; font-weight:700; color:#00D924;">$15.8B</div>
+              <div style="font-size:12.5px; color:#4B5563; margin-top:4px;">Global TAM</div>
+            </div>
+            <div style="border-right:1px solid #E5E7EB;">
+              <div style="font-size:34px; font-weight:700; color:#00D924;">₹4.2K Cr</div>
+              <div style="font-size:12.5px; color:#4B5563; margin-top:4px;">India SAM</div>
+            </div>
+            <div>
+              <div style="font-size:34px; font-weight:700; color:#00D924;">₹250 Cr</div>
+              <div style="font-size:12.5px; color:#4B5563; margin-top:4px;">3-Yr SOM</div>
+            </div>
+          </div>
+          <div style="font-size:13.5px; color:#4B5563; background:#F8F9FA; padding:12px 14px; border-radius:10px; line-height:1.45;">
+            <strong>Math:</strong> 30M vivo/iQOO phones &times; ₹20 OEM fee (<strong>₹60 Cr</strong>) + 0.5% of 650M users on Family Plan (<strong>₹190 Cr</strong>) = <strong>₹250 Cr/yr</strong>.
+          </div>
+        </div>
+
+        <!-- Right Card: Clean Green/Grey Bar Visual (Reference Slide 3/14) -->
+        <div class="float-card anim d3" style="display:flex; flex-direction:column; justify-content:center;">
+          <svg width="100%" viewBox="0 0 460 270" xmlns="http://www.w3.org/2000/svg">
+            <text x="10" y="22" font-size="13" font-weight="700" fill="#6B7280">WHY ON-DEVICE WINS ON MARGINS &amp; SCALE</text>
+            <!-- Concentric / overlapping Venn-style rings like Ref Slide 13 -->
+            <circle cx="170" cy="148" r="96" fill="#E5E7EB"/>
+            <text x="128" y="144" text-anchor="middle" font-size="13" font-weight="700" fill="#374151">650M+</text>
+            <text x="128" y="162" text-anchor="middle" font-size="11.5" fill="#4B5563">Indian Phones</text>
+
+            <circle cx="290" cy="148" r="96" fill="none" stroke="#18FF3B" stroke-width="11"/>
+            <text x="304" y="144" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0B0D10">30M/yr</text>
+            <text x="304" y="162" text-anchor="middle" font-size="11.5" fill="#4B5563">vivo / iQOO</text>
+            <text x="230" y="264" text-anchor="middle" font-size="12.5" font-weight="600" fill="#0B0D10">Built-in 3x Family Viral Loop + Instant OEM Distribution</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="corner-meta"><span>kavachon.</span><span>12 / 15</span></div>
+    </section>
+
+    <!-- ==================== SLIDE 13: BUSINESS MODEL & VALUE TO iQOO (PRICING TABLE) ==================== -->
+    <section class="slide" data-chap="4">
+      <div class="chapter-nav">
+        <span class="chap" onclick="goTo(2)">01–problem</span>
+        <span class="chap" onclick="goTo(5)">02–solution</span>
+        <span class="chap" onclick="goTo(9)">03–on-device</span>
+        <span class="chap on" onclick="goTo(11)">04–business</span>
+      </div>
+      <div style="display:flex; justify-content:space-between; align-items:baseline;">
+        <div class="h2 anim d1">Business model</div>
+        <div class="anim d1" style="font-size:15px; font-weight:700; color:#00B81E;">85–88% Gross Margin &middot; Zero Cloud GPU Burn</div>
+      </div>
+
+      <table class="price-tbl anim d2">
+        <thead>
+          <tr>
+            <th style="width:33.3%;">B2C · Family Shield</th>
+            <th style="width:33.3%;">B2B2C · iQOO / OEM Pre-Install</th>
+            <th style="width:33.3%;">B2B · Bank &amp; UPI SDK</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Free core QR &amp; UPI guard<br>Viral Play Store growth<br>Deepfake call &amp; Family SOS<br>Up to 4 family phones</td>
+            <td><strong>"iQOO AI Shield"</strong> system toggle<br>Zero cloud server cost for iQOO<br>Turns cooling/NPU into family trust<br>30M+ phones/yr instant reach</td>
+            <td>&lt;15 MB offline Android SDK<br>Stops UPI &amp; OTP fraud live<br>Cuts RBI fraud chargebacks<br>100% DPDP Act compliant</td>
+          </tr>
+          <tr class="price-row">
+            <td>₹49 <span style="font-size:14px; font-weight:500; color:#6B7280;">/ month</span></td>
+            <td style="color:#00B81E;">₹15–25 <span style="font-size:14px; font-weight:500; color:#4B5563;">/ device</span></td>
+            <td>₹5–25L <span style="font-size:14px; font-weight:500; color:#6B7280;">/ month</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="corner-meta"><span>kavachon. &middot; Pre-Revenue Idea Stage (₹0 Burn Today)</span><span>13 / 15</span></div>
+    </section>
+
+    <!-- ==================== SLIDE 14: 04–NEXT STEPS — TEAM & SPECIFIC ASK ==================== -->
+    <section class="slide" data-chap="4">
+      <div class="chapter-nav">
+        <span class="chap" onclick="goTo(2)">01–problem</span>
+        <span class="chap" onclick="goTo(5)">02–solution</span>
+        <span class="chap" onclick="goTo(9)">03–on-device</span>
+        <span class="chap on" onclick="goTo(11)">04–business</span>
+      </div>
+      <div class="cols-2" style="gap:44px; align-items:stretch;">
+        <div style="display:flex; flex-direction:column; justify-content:space-between; padding:4px 0 8px 0;">
+          <div>
+            <div class="h2 anim d1" style="margin-bottom:14px;">Team &amp; Ask</div>
+            <div class="anim d2" style="display:flex; flex-direction:column; gap:12px;">
+              <div style="padding:12px 16px; border:1px solid #E5E7EB; border-radius:10px;">
+                <div style="font-weight:700; font-size:16px;">S Sidharth Unni <span style="color:#00B81E; font-size:13px; float:right;">Lead · CV &amp; AI/ML</span></div>
+                <div style="font-size:13.5px; color:#4B5563; margin-top:2px;">Quantized ONNX/LiteRT models, Vision pipelines &amp; Edge Security</div>
+              </div>
+              <div style="padding:12px 16px; border:1px solid #E5E7EB; border-radius:10px;">
+                <div style="font-weight:700; font-size:16px;">Kashinadh Nair <span style="color:#6B7280; font-size:13px; float:right;">Android &amp; NPU</span></div>
+                <div style="font-size:13.5px; color:#4B5563; margin-top:2px;">Kotlin, Jetpack Compose, CameraX 60fps &amp; thermal profiling</div>
+              </div>
+              <div style="padding:12px 16px; border:1px solid #E5E7EB; border-radius:10px;">
+                <div style="font-weight:700; font-size:16px;">Karthikeya Chowdary Mannam <span style="color:#6B7280; font-size:13px; float:right;">Audio &amp; SDK</span></div>
+                <div style="font-size:13.5px; color:#4B5563; margin-top:2px;">Multilingual voice/scam classifiers, SDK design &amp; GTM</div>
+              </div>
+            </div>
+          </div>
+          <div class="anim d3" style="font-size:13.5px; color:#374151; background:#F8F9FA; padding:11px 14px; border-radius:10px;">
+            <strong>Track Record:</strong> Built <strong>DepthWizard · CiviPulse · Ekalavya · SonoDent</strong> &nbsp;|&nbsp; <strong>NIT Calicut, CET &amp; Buildathon Finalists</strong>
+          </div>
+        </div>
+
+        <!-- Right Card: Specific Ask (Exact Pitch Rule 5) -->
+        <div class="float-card anim d3" style="display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <div style="font-size:12.5px; font-weight:700; color:#6B7280; text-transform:uppercase; letter-spacing:1px;">Post-Cup Seed Roadmap</div>
+            <div style="font-size:44px; font-weight:700; letter-spacing:-1.5px; color:#0B0D10; margin:8px 0 4px 0;">₹1.5 Crore</div>
+            <div style="font-size:15px; color:#4B5563;">Pre-Seed for 18 months &rarr; <strong>500K protected phones &amp; 1 signed OEM / Bank pilot by Dec 2027</strong>.</div>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:12px; margin:20px 0;">
+            <div>
+              <div style="display:flex; justify-content:space-between; font-size:13.5px; font-weight:600; margin-bottom:4px;"><span>NPU, Vision &amp; Audio Engineering</span><span>50% (₹75L)</span></div>
+              <div style="height:10px; background:#F3F4F6; border-radius:999px; overflow:hidden;"><div style="width:50%; height:100%; background:#0B0D10;"></div></div>
+            </div>
+            <div>
+              <div style="display:flex; justify-content:space-between; font-size:13.5px; font-weight:600; margin-bottom:4px;"><span>OEM / Bank Pilots &amp; Security Audits</span><span>30% (₹45L)</span></div>
+              <div style="height:10px; background:#F3F4F6; border-radius:999px; overflow:hidden;"><div style="width:30%; height:100%; background:#00D924;"></div></div>
+            </div>
+            <div>
+              <div style="display:flex; justify-content:space-between; font-size:13.5px; font-weight:600; margin-bottom:4px;"><span>Play Store &amp; Family Growth</span><span>20% (₹30L)</span></div>
+              <div style="height:10px; background:#F3F4F6; border-radius:999px; overflow:hidden;"><div style="width:20%; height:100%; background:#9CA3AF;"></div></div>
+            </div>
+          </div>
+
+          <div style="font-size:13px; color:#00B81E; font-weight:700;">Next Milestone: Round 2 Android APK (Dec 16–20) &rarr; iQOO 16 Bengaluru Finale</div>
+        </div>
+      </div>
+      <div class="corner-meta"><span>kavachon.</span><span>14 / 15</span></div>
+    </section>
+
+    <!-- ==================== SLIDE 15: CLOSING (THANK — YOU) ==================== -->
+    <section class="slide" data-chap="0">
+      <div class="aura" style="width:340px; height:340px; right:190px; top:165px;"></div>
+      <div class="aura" style="width:180px; height:180px; left:240px; bottom:-90px; opacity:0.6;"></div>
+
+      <div class="logo anim d1">kavachon.</div>
+
+      <div style="flex:1; display:flex; align-items:center; justify-content:center; gap:36px; position:relative; z-index:3;">
+        <div class="anim d1" style="font-size:86px; font-weight:500; letter-spacing:-3px;">thank</div>
+        <div class="anim d2" style="width:320px; height:3.5px; background:#0B0D10;"></div>
+        <div class="anim d3" style="font-size:86px; font-weight:500; letter-spacing:-3px;">you</div>
+      </div>
+
+      <div class="corner-meta anim d4">
+        <span>Team KavachOn Labs &middot; S Sidharth Unni &middot; Kashinadh Nair &middot; Karthikeya Chowdary Mannam</span>
+        <span>Built for iQOO 16 &middot; Bengaluru Finale Ready</span>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const counter = document.getElementById('slideCounter');
+  const btnPrev = document.getElementById('btnPrev');
+  const btnNext = document.getElementById('btnNext');
+  let cur = 0;
+
+  function render() {
+    slides.forEach((s, i) => s.classList.toggle('active', i === cur));
+    counter.textContent = String(cur + 1).padStart(2, '0') + ' / ' + String(slides.length).padStart(2, '0');
+    btnPrev.classList.toggle('hidden', cur === 0);
+    btnNext.classList.toggle('hidden', cur === slides.length - 1);
+  }
+  function goTo(i) { cur = Math.max(0, Math.min(slides.length - 1, i)); render(); }
+  function nextSlide() { goTo(cur + 1); }
+  function prevSlide() { goTo(cur - 1); }
+
+  btnPrev.addEventListener('click', prevSlide);
+  btnNext.addEventListener('click', nextSlide);
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); nextSlide(); }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); prevSlide(); }
+  });
+
+  // Touch swipe support
+  let tx = 0;
+  document.addEventListener('touchstart', e => tx = e.changedTouches[0].clientX);
+  document.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - tx;
+    if (dx < -40) nextSlide();
+    if (dx > 40) prevSlide();
+  });
+
+  function toggleFS() {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+    else document.exitFullscreen?.();
+  }
+
+  // Interactive Slide 7 QR Simulator
+  let qrTampered = true;
+  function toggleQRDemo() {
+    qrTampered = !qrTampered;
+    const badge = document.getElementById('qrBadge');
+    const scr = document.getElementById('qrScreen');
+    if (qrTampered) {
+      badge.style.color = '#DC2626';
+      badge.innerHTML = '&#9679; TAMPER ALERT';
+      scr.innerHTML = `
+        <div style="width:146px; height:146px; border:2px dashed #DC2626; border-radius:14px; display:flex; align-items:center; justify-content:center; position:relative; background:#FEF2F2;">
+          <svg width="96" height="96" viewBox="0 0 96 96">
+            <rect x="4" y="4" width="32" height="32" rx="4" fill="#0B0D10"/><rect x="12" y="12" width="16" height="16" fill="#FFF"/>
+            <rect x="60" y="4" width="32" height="32" rx="4" fill="#0B0D10"/><rect x="68" y="12" width="16" height="16" fill="#FFF"/>
+            <rect x="4" y="60" width="32" height="32" rx="4" fill="#0B0D10"/><rect x="12" y="68" width="16" height="16" fill="#FFF"/>
+            <rect x="52" y="52" width="14" height="14" fill="#0B0D10"/><rect x="74" y="74" width="16" height="16" fill="#0B0D10"/>
+          </svg>
+          <div style="position:absolute; top:-8px; right:-8px; background:#DC2626; color:#FFF; font-size:10px; font-weight:800; padding:3px 7px; border-radius:999px;">STICKER</div>
+        </div>
+        <div style="text-align:center;">
+          <div style="font-weight:700; font-size:15px; color:#0B0D10;">Pasted Sticker Detected (22 ms)</div>
+          <div style="font-size:12.5px; color:#DC2626; margin-top:4px;">Board: Cafe Coffee &rarr; QR: rahul982@okaxis</div>
+        </div>
+        <div style="width:100%; background:#0B0D10; color:#FFF; text-align:center; padding:10px; border-radius:999px; font-size:12.5px; font-weight:700;">PAYMENT BLOCKED ON-DEVICE</div>`;
+    } else {
+      badge.style.color = '#00B81E';
+      badge.innerHTML = '&#9679; VERIFIED SAFE';
+      scr.innerHTML = `
+        <div style="width:146px; height:146px; border:2px solid #00D924; border-radius:14px; display:flex; align-items:center; justify-content:center; position:relative; background:#F0FDF4;">
+          <svg width="96" height="96" viewBox="0 0 96 96">
+            <rect x="4" y="4" width="32" height="32" rx="4" fill="#0B0D10"/><rect x="12" y="12" width="16" height="16" fill="#FFF"/>
+            <rect x="60" y="4" width="32" height="32" rx="4" fill="#0B0D10"/><rect x="68" y="12" width="16" height="16" fill="#FFF"/>
+            <rect x="4" y="60" width="32" height="32" rx="4" fill="#0B0D10"/><rect x="12" y="68" width="16" height="16" fill="#FFF"/>
+            <rect x="52" y="52" width="14" height="14" fill="#00D924"/><rect x="74" y="74" width="16" height="16" fill="#0B0D10"/>
+          </svg>
+          <div style="position:absolute; top:-8px; right:-8px; background:#00D924; color:#0B0D10; font-size:10px; font-weight:800; padding:3px 7px; border-radius:999px;">CLEAN</div>
+        </div>
+        <div style="text-align:center;">
+          <div style="font-weight:700; font-size:15px; color:#0B0D10;">Merchant QR Verified (18 ms)</div>
+          <div style="font-size:12.5px; color:#00B81E; margin-top:4px;">Verified Merchant: cafecoffee@icici</div>
+        </div>
+        <div style="width:100%; background:#00D924; color:#0B0D10; text-align:center; padding:10px; border-radius:999px; font-size:12.5px; font-weight:800;">SAFE TO PAY WITH UPI</div>`;
+    }
+  }
+
+  // Interactive Slide 8 Call Freeze <-> Family SOS Simulator
+  let callMode = 0;
+  function toggleCallDemo() {
+    callMode = (callMode + 1) % 2;
+    const badge = document.getElementById('callBadge');
+    const scr = document.getElementById('callScreen');
+    if (callMode === 0) {
+      badge.innerHTML = '&#9679; NPU GUARD';
+      scr.innerHTML = `
+        <div style="background:rgba(220,38,38,0.18); border:1px solid #DC2626; border-radius:12px; padding:12px; text-align:center;">
+          <div style="font-size:11px; font-weight:800; color:#FCA5A5; letter-spacing:0.8px;">PAUSE 10 SECONDS</div>
+          <div style="font-size:18px; font-weight:700; margin-top:4px;">Scam Call + UPI Active</div>
+        </div>
+        <div style="font-size:13px; color:#D1D5DB; line-height:1.5;">
+          &bull; Unknown caller coercion detected<br>
+          &bull; Language: Hinglish / English<br>
+          &bull; Blocked: UPI PIN during live call
+        </div>
+        <div style="background:#DC2626; color:#FFF; text-align:center; padding:11px; border-radius:999px; font-size:13px; font-weight:700;">END CALL SAFELY</div>
+        <div style="background:#18FF3B; color:#0B0D10; text-align:center; padding:11px; border-radius:999px; font-size:13px; font-weight:800;">CALL FAMILY NOW</div>`;
+    } else {
+      badge.innerHTML = '&#9679; FAMILY SOS SENT';
+      scr.innerHTML = `
+        <div style="background:rgba(24,255,59,0.15); border:1px solid #18FF3B; border-radius:12px; padding:14px; text-align:center;">
+          <div style="font-size:11px; font-weight:800; color:#18FF3B; letter-spacing:0.8px;">ZERO-PII SMS DISPATCHED</div>
+          <div style="font-size:17px; font-weight:700; margin-top:4px;">Trusted Contact Alerted</div>
+        </div>
+        <div style="background:#161A20; border-radius:10px; padding:12px; font-size:12.5px; color:#E5E7EB; line-height:1.5;">
+          "Urgent: High-risk scam call + UPI activity detected on Dad's iQOO 16. Please call him right now."
+        </div>
+        <div style="font-size:12px; color:#18FF3B; text-align:center; font-weight:600;">0 bytes of call audio or bank data uploaded.</div>`;
+    }
+  }
+
+  render();
+</script>
+</body>
+</html>
