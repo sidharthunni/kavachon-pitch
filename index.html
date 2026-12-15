@@ -24,26 +24,111 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body {
     width: 100%; height: 100%;
-    background: #F3F4F6;
+    background: #EEF0F3;
     color: var(--ink);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     overflow: hidden;
+    transition: background 0.28s ease;
+  }
+  body.is-maximized {
+    background: #FFFFFF;
   }
 
   .stage {
     width: 100vw; height: 100vh;
     display: flex; align-items: center; justify-content: center;
-    padding: 18px;
-  }
-  .deck-frame {
-    width: min(1280px, 100vw - 36px, calc((100vh - 36px) * 16 / 9));
-    aspect-ratio: 16 / 9;
-    background: var(--bg);
-    border-radius: 18px;
-    box-shadow: 0 24px 70px rgba(15, 23, 42, 0.12), 0 0 0 1px rgba(15, 23, 42, 0.06);
     position: relative;
     overflow: hidden;
+  }
+  .deck-frame {
+    width: 1280px;
+    height: 720px;
+    flex-shrink: 0;
+    background: var(--bg);
+    border-radius: 16px;
+    box-shadow: 0 24px 70px rgba(15, 23, 42, 0.14), 0 0 0 1px rgba(15, 23, 42, 0.06);
+    position: relative;
+    overflow: hidden;
+    transform-origin: center center;
+    will-change: transform;
+  }
+  body.is-maximized .deck-frame {
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  /* Sleek Side Action Rail (Maximise + Direct PDF Download — clear of center nav arrows) */
+  .side-dock {
+    position: fixed;
+    right: 14px;
+    top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(15, 23, 42, 0.10);
+    border-radius: 16px;
+    padding: 7px;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
+    z-index: 60;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+  body.is-maximized .side-dock {
+    opacity: 0.35;
+  }
+  body.is-maximized .side-dock:hover {
+    opacity: 1;
+  }
+  .dock-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    width: 64px;
+    padding: 9px 6px;
+    border-radius: 11px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--ink);
+    text-decoration: none;
+    font-family: var(--font-sans);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: -0.1px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    line-height: 1.1;
+    text-align: center;
+  }
+  .dock-btn svg {
+    width: 18px;
+    height: 18px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .dock-btn:hover {
+    background: #0B0D10;
+    color: #FFFFFF;
+  }
+  .dock-btn.primary {
+    background: #0B0D10;
+    color: #FFFFFF;
+  }
+  .dock-btn.primary:hover {
+    background: var(--glow-deep);
+    color: #0B0D10;
+  }
+  .dock-div {
+    height: 1px;
+    background: #E5E7EB;
+    margin: 1px 6px;
   }
 
   .slide {
@@ -441,9 +526,9 @@
   @page { size: 338.67mm 190.5mm; margin: 0; }
   @media print {
     html, body { width: 338.67mm; height: auto; background: #FFFFFF; overflow: visible; }
-    .stage { display: block; width: 338.67mm; height: auto; padding: 0; }
-    .deck-frame { width: 338.67mm; aspect-ratio: auto; border-radius: 0; box-shadow: none; overflow: visible; }
-    .nav-arrow, .hud-bar, .sim-btn { display: none !important; }
+    .stage { display: block; width: 338.67mm; height: auto; padding: 0; overflow: visible; }
+    .deck-frame { width: 338.67mm !important; height: auto !important; transform: none !important; border-radius: 0; box-shadow: none; overflow: visible; }
+    .nav-arrow, .hud-bar, .side-dock, .sim-btn { display: none !important; }
     .slide {
       position: relative !important; inset: auto !important;
       width: 338.67mm !important; height: 190.5mm !important;
@@ -458,6 +543,24 @@
 </head>
 <body>
 
+<!-- Floating Right-Side Presentation Controls: Wholly Maximise + Exact PDF Download -->
+<aside class="side-dock" aria-label="Presentation tools">
+  <button class="dock-btn primary" id="btnMaxDock" onclick="toggleFS()" title="Wholly Maximise Fullscreen (Shortcut: F)">
+    <svg id="iconMax" viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+    <span id="lblMax">Maximise</span>
+  </button>
+  <div class="dock-div"></div>
+  <a class="dock-btn" href="./KavachOn_iQOO_Motion_Pitch_Deck.pdf" download="KavachOn_iQOO_Motion_Pitch_Deck.pdf" title="Download exact static PDF copy of all 16 slides">
+    <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+    <span>PDF</span>
+  </a>
+  <div class="dock-div"></div>
+  <button class="dock-btn" onclick="goTo(0)" title="Jump to Cover (Slide 01)">
+    <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    <span>Cover</span>
+  </button>
+</aside>
+
 <div class="stage">
   <div class="deck-frame" id="deck">
 
@@ -468,8 +571,8 @@
       <span id="slideCounter">01 / 16</span>
       <span style="color:#D1D5DB;">|</span>
       <button onclick="goTo(0)">Cover</button>
-      <button onclick="window.print()">Save PDF</button>
-      <button onclick="toggleFS()">Fullscreen</button>
+      <a href="./KavachOn_iQOO_Motion_Pitch_Deck.pdf" download="KavachOn_iQOO_Motion_Pitch_Deck.pdf" style="color:var(--ink); text-decoration:none; font-size:12px; font-weight:700; padding:2px 7px; border-radius:999px;">Download PDF</a>
+      <button id="btnHudFS" onclick="toggleFS()">Maximise (F)</button>
     </div>
 
     <!-- ==================== SLIDE 01: COVER ==================== -->
@@ -682,7 +785,7 @@
             <div class="body-copy">
               Powered by iQOO 16's <strong>50MP 1/1.13" OIS camera</strong>, on-device Vision checks shop QR boards in <strong>&lt;30 ms</strong> — catching physical sticker edges, gloss mismatches, and fake personal UPI IDs before you pay.
             </div>
-            <button class="sim-btn" onclick="toggleQRDemo()">&#9889; Toggle Safe vs. Tampered QR</button>
+            <button class="sim-btn" onclick="toggleQRDemo()">Toggle Safe vs. Tampered QR &rarr;</button>
           </div>
         </div>
       </div>
@@ -704,7 +807,7 @@
             <div class="body-copy">
               Works across <strong>normal calls AND WhatsApp video calls</strong> in 5 Indian languages. If UPI or screen-sharing opens during a scam call, KavachOn triggers a <strong>10-sec Haptic Pause</strong> and alerts family with zero audio uploaded.
             </div>
-            <button class="sim-btn" onclick="toggleCallDemo()">&#9889; Simulate Family Guardian SOS</button>
+            <button class="sim-btn" onclick="toggleCallDemo()">Simulate Family Guardian SOS &rarr;</button>
           </div>
         </div>
 
@@ -1182,9 +1285,65 @@
   btnPrev.addEventListener('click', prevSlide);
   btnNext.addEventListener('click', nextSlide);
 
+  const deckEl = document.getElementById('deck');
+  const lblMax = document.getElementById('lblMax');
+  const btnHudFS = document.getElementById('btnHudFS');
+  const iconMax = document.getElementById('iconMax');
+  let isMaximized = false;
+
+  function fitDeck() {
+    const padX = isMaximized ? 0 : 108; // clears side dock cleanly in windowed mode
+    const padY = isMaximized ? 0 : 28;
+    const availW = Math.max(320, window.innerWidth - padX);
+    const availH = Math.max(180, window.innerHeight - padY);
+    const scale = Math.min(availW / 1280, availH / 720);
+    deckEl.style.transform = `scale(${scale.toFixed(5)})`;
+  }
+
+  function syncMaxUI() {
+    const active = isMaximized || !!document.fullscreenElement;
+    document.body.classList.toggle('is-maximized', active);
+    lblMax.textContent = active ? 'Exit' : 'Maximise';
+    btnHudFS.textContent = active ? 'Exit Fullscreen (Esc)' : 'Maximise (F)';
+    iconMax.innerHTML = active
+      ? '<polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/>'
+      : '<polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/>';
+    fitDeck();
+  }
+
+  async function toggleFS() {
+    const currentlyActive = isMaximized || !!document.fullscreenElement;
+    if (!currentlyActive) {
+      isMaximized = true;
+      try {
+        if (document.documentElement.requestFullscreen) {
+          await document.documentElement.requestFullscreen();
+        }
+      } catch (_) {
+        // Embedded iframe fallback: CSS edge-to-edge maximise still activates cleanly
+      }
+    } else {
+      isMaximized = false;
+      try {
+        if (document.fullscreenElement && document.exitFullscreen) {
+          await document.exitFullscreen();
+        }
+      } catch (_) {}
+    }
+    syncMaxUI();
+  }
+
+  document.addEventListener('fullscreenchange', () => {
+    isMaximized = !!document.fullscreenElement;
+    syncMaxUI();
+  });
+  window.addEventListener('resize', fitDeck);
+
   document.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); nextSlide(); }
     if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); prevSlide(); }
+    if (e.key === 'f' || e.key === 'F') { e.preventDefault(); toggleFS(); }
+    if (e.key === 'Escape' && isMaximized && !document.fullscreenElement) { isMaximized = false; syncMaxUI(); }
   });
 
   let tx = 0;
@@ -1194,11 +1353,6 @@
     if (dx < -40) nextSlide();
     if (dx > 40) prevSlide();
   });
-
-  function toggleFS() {
-    if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
-    else document.exitFullscreen?.();
-  }
 
   let qrTampered = true;
   function toggleQRDemo() {
@@ -1278,6 +1432,7 @@
   }
 
   render();
+  syncMaxUI();
 </script>
 </body>
 </html>
